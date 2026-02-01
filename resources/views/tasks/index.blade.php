@@ -8,22 +8,22 @@
     <div class="bg-white rounded-xl shadow-md p-6 mb-8">
         <div class="flex justify-between items-center">
             <div class="flex items-center space-x-4">
-                <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-brand-green rounded-lg flex items-center justify-center border border-brand-amber">
+                    <svg class="w-6 h-6 text-brand-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-800">My Tasks</h1>
+                    <h1 class="text-2xl font-bold text-brand-green">My Tasks</h1>
                     <p class="text-gray-600">Manage your daily tasks efficiently</p>
                 </div>
             </div>
             <div class="flex space-x-3">
-                <a href="/profile" class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition duration-200">
+                <a href="/profile" class="px-4 py-2 bg-brand-green text-brand-amber font-bold rounded-lg border border-brand-amber hover:bg-brand-amber hover:text-brand-green transition duration-200">
                     Profile
                 </a>
-                <a href="/tasks/create" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition duration-200 flex items-center space-x-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="/tasks/create" class="px-4 py-2 bg-brand-amber text-brand-green font-bold rounded-lg hover:opacity-90 transition duration-200 flex items-center space-x-2">
+                    <svg class="w-5 h-5 font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>
                     <span>New Task</span>
@@ -34,42 +34,42 @@
 
     <!-- Task Statistics -->
     <div class="grid md:grid-cols-3 gap-6 mb-8">
-        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500">
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-brand-amber">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-600 text-sm">Total Tasks</p>
-                    <p class="text-2xl font-bold text-gray-800">{{ $tasks->count() }}</p>
+                    <p class="text-gray-600 text-sm font-semibold uppercase tracking-wider">Total Tasks</p>
+                    <p class="text-2xl font-black text-brand-green">{{ $tasks->count() }}</p>
                 </div>
-                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-brand-green/10 rounded-full flex items-center justify-center border border-brand-green/20">
+                    <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-brand-green">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-600 text-sm">Completed</p>
-                    <p class="text-2xl font-bold text-gray-800">{{ $tasks->where('completed', true)->count() }}</p>
+                    <p class="text-gray-600 text-sm font-semibold uppercase tracking-wider">Completed</p>
+                    <p class="text-2xl font-black text-brand-green">{{ $tasks->where('completed', true)->count() }}</p>
                 </div>
-                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                    <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-brand-green/10 rounded-full flex items-center justify-center border border-brand-green/20">
+                    <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-yellow-500">
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-brand-amber/50">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-600 text-sm">Pending</p>
-                    <p class="text-2xl font-bold text-gray-800">{{ $tasks->where('completed', false)->count() }}</p>
+                    <p class="text-gray-600 text-sm font-semibold uppercase tracking-wider">Pending</p>
+                    <p class="text-2xl font-black text-brand-green">{{ $tasks->where('completed', false)->count() }}</p>
                 </div>
-                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
-                    <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-brand-amber/10 rounded-full flex items-center justify-center border border-brand-amber/20">
+                    <svg class="w-6 h-6 text-brand-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
@@ -125,19 +125,19 @@
                                     @endif
                                     <input type="hidden" name="completed" value="{{ $task->completed ? '0' : '1' }}">
                                     <button type="submit" 
-                                        class="px-3 py-1 {{ $task->completed ? 'bg-yellow-500 hover:bg-yellow-600' : 'bg-green-500 hover:bg-green-600' }} text-white rounded-lg text-sm transition duration-200"
+                                        class="px-3 py-1 font-bold {{ $task->completed ? 'bg-brand-amber text-brand-green hover:opacity-80' : 'bg-brand-green text-brand-amber hover:opacity-90' }} rounded-lg text-sm transition duration-200"
                                         title="{{ $task->completed ? 'Mark as pending' : 'Mark as complete' }}">
                                         {{ $task->completed ? 'Undo' : 'Complete' }}
                                     </button>
                                 </form>
                                 <a href="{{ route('tasks.edit', $task) }}" 
-                                    class="px-3 py-1 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm transition duration-200">
+                                    class="px-3 py-1 bg-gray-100 text-brand-green border border-brand-green/20 font-bold rounded-lg hover:bg-gray-200 text-sm transition duration-200">
                                     Edit
                                 </a>
                                 <form action="{{ route('tasks.destroy', $task) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this task?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="px-3 py-1 bg-red-500 text-white rounded-lg hover:bg-red-600 text-sm transition duration-200">
+                                    <button type="submit" class="px-3 py-1 bg-red-50 text-red-600 font-bold border border-red-200 rounded-lg hover:bg-red-600 hover:text-white text-sm transition duration-200">
                                         Delete
                                     </button>
                                 </form>
@@ -155,7 +155,7 @@
                 </div>
                 <h3 class="text-xl font-semibold text-gray-800 mb-2">No tasks yet</h3>
                 <p class="text-gray-600 mb-6">Create your first task to get started!</p>
-                <a href="/tasks/create" class="inline-flex items-center px-6 py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition duration-200">
+                <a href="/tasks/create" class="inline-flex items-center px-6 py-3 bg-brand-amber text-brand-green font-bold rounded-lg hover:opacity-90 transition duration-200 shadow-md">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>

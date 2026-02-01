@@ -8,16 +8,20 @@ use Illuminate\Support\Facades\Session;
 
 class TaskController extends Controller
 {
+    // PART 6: STEP 2 - TO-DO CRUD IMPLEMENTATION: index
     public function index()
     {
+        // 1. Ensure user is logged in
         if (!Session::has('user_id')) {
             return redirect('/login')->with('error', 'Please login to view tasks');
         }
         
         try {
+            // 2. Display tasks belonging ONLY to the logged-in user
             $tasks = Task::where('user_id', Session::get('user_id'))
                          ->orderBy('created_at', 'desc')
                          ->get();
+            // Part 7: Required View - tasks/index.blade.php
             return view('tasks.index', compact('tasks'));
         } catch (\Exception $e) {
             // If tasks table doesn't exist, create it
@@ -40,6 +44,7 @@ class TaskController extends Controller
         return view('tasks.create');
     }
 
+    // PART 6: STEP 2 - TO-DO CRUD IMPLEMENTATION: store (Create tasks)
     public function store(Request $request)
     {
         $request->validate([
@@ -47,6 +52,7 @@ class TaskController extends Controller
             'description' => 'nullable|string'
         ]);
 
+        // Creating Task belonging to the authenticated User ID
         Task::create([
             'title' => $request->title,
             'description' => $request->description,
@@ -56,17 +62,22 @@ class TaskController extends Controller
         return redirect('/tasks')->with('success', 'Task created successfully');
     }
 
+    // PART 6: STEP 2 - TO-DO CRUD IMPLEMENTATION: edit
     public function edit(Task $task)
     {
+        // Ownership Check: Display tasks belonging only to the logged-in user
         if ($task->user_id != Session::get('user_id')) {
             return redirect('/tasks')->with('error', 'Unauthorized access');
         }
         
+        // Part 7: Required View - tasks/edit.blade.php
         return view('tasks.edit', compact('task'));
     }
 
+    // PART 6: STEP 2 - TO-DO CRUD IMPLEMENTATION: update (Edit tasks)
     public function update(Request $request, Task $task)
     {
+        // Ownership Check
         if ($task->user_id != Session::get('user_id')) {
             return redirect('/tasks')->with('error', 'Unauthorized access');
         }
@@ -84,8 +95,10 @@ class TaskController extends Controller
         return redirect('/tasks')->with('success', 'Task updated successfully');
     }
 
+    // PART 6: STEP 2 - TO-DO CRUD IMPLEMENTATION: destroy (Delete tasks)
     public function destroy(Task $task)
     {
+        // Ownership Check
         if ($task->user_id != Session::get('user_id')) {
             return redirect('/tasks')->with('error', 'Unauthorized access');
         }

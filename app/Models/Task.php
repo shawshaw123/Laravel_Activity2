@@ -20,6 +20,7 @@ class Task extends Model
         'completed' => 'boolean',
     ];
 
+    // PART 6: Relationship between Users and Tasks
     public function user()
     {
         return $this->belongsTo(User::class);
