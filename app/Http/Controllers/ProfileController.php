@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-    // Part 5: Step 3 - Profile Controller Logic: show authenticated user profile
+    // Part 5: Step 3 - Profile Controller Logic
     public function show()
     {
         // View authenticated user profile using Session-based User ID

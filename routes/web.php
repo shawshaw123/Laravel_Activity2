@@ -9,7 +9,7 @@ Route::get('/', function () {
     return redirect('/login');
 });
 
-// PART 3: AUTHENTICATION ROUTES (Manual Coding)
+// PART 3: AUTHENTICATION ROUTES
 Route::get('/register', [AuthController::class, 'showRegister']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::get('/login', [AuthController::class, 'showLogin']);
@@ -22,7 +22,7 @@ Route::middleware('auth.check')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::post('/profile', [ProfileController::class, 'update']);
     
-    // PART 6: TO-DO CRUD PROTECTED ROUTES (Student-designed flow)
+    // PART 6: TO-DO CRUD PROTECTED ROUTES 
     Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::get('/tasks/create', [TaskController::class, 'create'])->name('tasks.create');
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');

@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 
-// AuthController manually handles user authentication without using scaffolding
+// AuthController manually handles user authentication 
 class AuthController extends Controller
 {
     // Part 7: Required View - auth/register.blade.php
@@ -16,7 +16,7 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    // Part 3: Registration Logic (Manual Coding)
+    // Part 3: Registration Logic 
     public function register(Request $request)
     {
         // 1. Validate Input
@@ -62,7 +62,7 @@ class AuthController extends Controller
         return back()->with('error', 'Invalid credentials');
     }
 
-    // Part 3: Logout Logic (Manual Coding)
+    // Part 3: Logout Logic 
     public function logout()
     {
         Session::forget('user_id'); // Clear Session-based authentication

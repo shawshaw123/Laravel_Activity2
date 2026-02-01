@@ -95,7 +95,7 @@ class TaskController extends Controller
         return redirect('/tasks')->with('success', 'Task updated successfully');
     }
 
-    // PART 6: STEP 2 - TO-DO CRUD IMPLEMENTATION: destroy (Delete tasks)
+    // PART 6: STEP 2 - TO-DO CRUD IMPLEMENTATION (Delete tasks)
     public function destroy(Task $task)
     {
         // Ownership Check
